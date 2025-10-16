@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Enviar datos</title>
+</head>
+<body>
+  <h1>Enviar datos a MongoDB</h1>
+  <input id="nombre" placeholder="Nombre">
+  <input id="valor" type="number" placeholder="Valor">
+  <button onclick="enviar()">Guardar</button>
+
+  <script>
+    async function enviar() {
+      const nombre = document.getElementById('nombre').value;
+      const valor = Number(document.getElementById('valor').value);
+      
+      const res = await fetch('http://localhost:3000/api/datos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, valor })
+      });
+      
+      const data = await res.json();
+      alert(data.mensaje);
+    }
+  </script>
+</body>
+</html>
